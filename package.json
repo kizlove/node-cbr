@@ -1,0 +1,15 @@
+{
+  "name": "cbr-soap-proxy",
+  "version": "1.0.0",
+  "description": "Итоговая работа по Node.js: SOAP-клиент + SOAP-прокси к веб-службе ЦБ РФ",
+  "main": "proxy/server.js",
+  "scripts": {
+    "proxy": "node proxy/server.js",
+    "client": "node client/client.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.22.3",
+    "soap": "^1.0.0"
+  }
+}

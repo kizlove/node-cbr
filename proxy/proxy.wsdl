@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Описание нашего сервиса-прокси.
+    Схема: клиент -> этот прокси -> веб-служба ЦБ РФ.
+    Обе операции возвращают строку с JSON-массивом.
+-->
+<definitions name="CbrProxyService"
+             targetNamespace="http://study.local/cbr-proxy"
+             xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+             xmlns:tns="http://study.local/cbr-proxy">
+
+    <types>
+        <xsd:schema targetNamespace="http://study.local/cbr-proxy" elementFormDefault="qualified">
+
+            <!-- getValutes(): без параметров -->
+            <xsd:element name="getValutes">
+                <xsd:complexType>
+                    <xsd:sequence/>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="getValutesResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="result" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <!-- getValute(code, dateFrom, dateTo) -->
+            <xsd:element name="getValute">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="code" type="xsd:string"/>
+                        <xsd:element name="dateFrom" type="xsd:string"/>
+                        <xsd:element name="dateTo" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+            <xsd:element name="getValuteResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="result" type="xsd:string"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+
+        </xsd:schema>
+    </types>
+
+    <message name="getValutesInput">
+        <part name="parameters" element="tns:getValutes"/>
+    </message>
+
+    <message name="getValutesOutput">
+        <part name="parameters" element="tns:getValutesResponse"/>
+    </message>
+
+    <message name="getValuteInput">
+        <part name="parameters" element="tns:getValute"/>
+    </message>
+
+    <message name="getValuteOutput">
+        <part name="parameters" element="tns:getValuteResponse"/>
+    </message>
+
+    <portType name="CbrProxyPortType">
+        <operation name="getValutes">
+            <input message="tns:getValutesInput"/>
+            <output message="tns:getValutesOutput"/>
+        </operation>
+        <operation name="getValute">
+            <input message="tns:getValuteInput"/>
+            <output message="tns:getValuteOutput"/>
+        </operation>
+    </portType>
+
+    <binding name="CbrProxyBinding" type="tns:CbrProxyPortType">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <operation name="getValutes">
+            <soap:operation soapAction="http://study.local/cbr-proxy/getValutes"/>
+            <input>
+                <soap:body use="literal"/>
+            </input>
+            <output>
+                <soap:body use="literal"/>
+            </output>
+        </operation>
+        <operation name="getValute">
+            <soap:operation soapAction="http://study.local/cbr-proxy/getValute"/>
+            <input>
+                <soap:body use="literal"/>
+            </input>
+            <output>
+                <soap:body use="literal"/>
+            </output>
+        </operation>
+    </binding>
+
+    <service name="CbrProxyService">
+        <port name="CbrProxyPort" binding="tns:CbrProxyBinding">
+            <soap:address location="http://localhost:8000/wsdl"/>
+        </port>
+    </service>
+
+</definitions>
